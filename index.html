@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: The Trial of the Under-City</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Cyberpunk Tactical -->
+    <!-- Application Structure Plan: The infographic tells a story. It starts with a high-level hook, explains the core gameplay cycle with a flowchart, details the player and threats, dives into the main audience interaction mechanic with a donut chart, explains the AI alternative with a radar chart, and concludes with the endgame reward system. This narrative structure guides the user from general concept to specific features logically. -->
+    <!-- Visualization & Content Choices: Core Loop -> Flowchart (HTML/CSS) -> Goal: Organize, shows process clearly. Help vs. Hinder -> Donut Chart (Chart.js) -> Goal: Compare, shows part-to-whole relationship of audience actions. AI Personalities -> Radar Chart (Chart.js) -> Goal: Compare, effectively shows strengths/weaknesses of multiple entities across shared axes. Enemy Types -> Unicode Icons (HTML) -> Goal: Inform, simple and universally understood. All choices adhere to the NO SVG/Mermaid constraint. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            background-color: #071A52;
+            color: #A7FF83;
+            font-family: 'Roboto Mono', monospace;
+        }
+        .font-teko {
+            font-family: 'Teko', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .card {
+            background-color: rgba(8, 105, 114, 0.2);
+            border: 1px solid #086972;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            color: #17B978;
+            font-size: 2rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center my-12">
+            <h1 class="font-teko text-7xl md:text-9xl font-bold text-white uppercase">The Trial of the Under-City</h1>
+            <p class="text-xl md:text-2xl text-white mt-2">A Live-Streamed Bloodsport Where the Audience Pulls the Strings</p>
+        </header>
+
+        <section id="core-loop" class="my-16">
+            <h2 class="font-teko text-5xl text-center mb-8 text-white uppercase">The Core Loop: A Cycle of Chaos</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12">
+                Each run is a self-contained show following a distinct five-stage cycle. Success means glory and rewards; failure means starting the show all over again for the bloodthirsty viewers.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-4">
+                <div class="card text-center p-4 rounded-lg w-48 h-32 flex items-center justify-center">1. Lobby & Voting</div>
+                <div class="flow-arrow transform md:-rotate-0 rotate-90">&rarr;</div>
+                <div class="card text-center p-4 rounded-lg w-48 h-32 flex items-center justify-center">2. The Gauntlet Run</div>
+                <div class="flow-arrow transform md:-rotate-0 rotate-90">&rarr;</div>
+                <div class="card text-center p-4 rounded-lg w-48 h-32 flex items-center justify-center">3. Audience Interaction</div>
+                <div class="flow-arrow transform md:-rotate-0 rotate-90">&rarr;</div>
+                <div class="card text-center p-4 rounded-lg w-48 h-32 flex items-center justify-center">4. Success or Failure</div>
+                <div class="flow-arrow transform md:-rotate-0 rotate-90">&rarr;</div>
+                <div class="card text-center p-4 rounded-lg w-48 h-32 flex items-center justify-center">5. Reward & Reset</div>
+            </div>
+        </section>
+
+        <hr class="border-t-2 border-dashed border-blue-800 my-20">
+
+        <section id="runner-gauntlet" class="my-16">
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="font-teko text-5xl text-white uppercase">One Runner, Endless Peril</h2>
+                    <p class="mt-4 text-lg">
+                        As the Runner, players must master an agile moveset of jumping, dashing, and combat to survive. The Gauntlet itself is a procedurally generated nightmare, ensuring no two runs are ever the same. Viewers vote on room themes, creating a unique combination of hazards every time.
+                    </p>
+                </div>
+                <div class="card p-6 rounded-lg grid grid-cols-2 gap-4">
+                    <div class="text-center"><span class="text-4xl">🤖</span><p>Scrap-Bots</p></div>
+                    <div class="text-center"><span class="text-4xl">🐕</span><p>Mutated Hounds</p></div>
+                    <div class="text-center"><span class="text-4xl">👻</span><p>Stalkers</p></div>
+                    <div class="text-center"><span class="text-4xl">🎯</span><p>Automated Turrets</p></div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-t-2 border-dashed border-blue-800 my-20">
+
+        <section id="audience-director" class="my-16">
+            <h2 class="font-teko text-5xl text-center mb-8 text-white uppercase">The Audience is the Director</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12">
+                The core mechanic revolves around "Scrip," a currency viewers spend to influence the game. They can choose to help the Runner or hinder them, creating a dynamic tug-of-war between mercy and malice.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="card p-6 rounded-lg">
+                    <h3 class="font-teko text-3xl text-center text-white uppercase">Example Actions</h3>
+                    <div class="mt-4 space-y-4">
+                        <div class="p-3 bg-red-900/30 rounded">
+                            <p class="font-bold text-red-300">HINDER: Release the Hounds</p>
+                            <p>Cost: 400 Scrip</p>
+                        </div>
+                        <div class="p-3 bg-green-900/30 rounded">
+                            <p class="font-bold text-green-300">HELP: Spawn Health Pack</p>
+                            <p>Cost: 250 Scrip</p>
+                        </div>
+                         <div class="p-3 bg-red-900/30 rounded">
+                            <p class="font-bold text-red-300">HINDER: Jam Weapon (5s)</p>
+                            <p>Cost: 600 Scrip</p>
+                        </div>
+                        <div class="p-3 bg-yellow-900/30 rounded">
+                            <p class="font-bold text-yellow-300">PREMIUM: Director's Cut</p>
+                            <p>Bypass votes instantly for a high Scrip price.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-teko text-3xl text-center text-white uppercase">Help vs. Hinder</h3>
+                    <div class="chart-container">
+                        <canvas id="audienceActionsChart"></canvas>
+                    </div>
+                     <p class="text-center mt-4">
+                        Viewers constantly balance between creating a good show and pushing the Runner to their absolute limit.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-t-2 border-dashed border-blue-800 my-20">
+
+        <section id="ai-showrunner" class="my-16">
+            <h2 class="font-teko text-5xl text-center mb-8 text-white uppercase">No Audience? No Problem.</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12">
+                For offline play or smaller streams, an AI Showrunner takes over. Players can assemble an "AI Production Team" from different personalities, each with conflicting goals, ensuring every run is unique and chaotic.
+            </p>
+            <div class="chart-container">
+                <canvas id="aiPersonalitiesChart"></canvas>
+            </div>
+             <p class="text-center mt-4 max-w-3xl mx-auto">
+                The Radar Chart shows the behavioral leanings of each AI personality. A team of The Architect and The Gremlin would be pure punishment, while a Producer/Sponsor combo might craft a more dramatic, winnable show.
+            </p>
+        </section>
+
+        <hr class="border-t-2 border-dashed border-blue-800 my-20">
+
+        <section id="endgame" class="my-16 text-center">
+             <h2 class="font-teko text-5xl text-white uppercase">The Prize Vault</h2>
+             <p class="mt-4 text-lg max-w-3xl mx-auto">
+                High-value contributions from the audience (like subscriptions) fund the Prize Vault. If the Runner succeeds, they get to pick one powerful, community-funded item to carry into their next run, rewarding both the player and their most supportive fans.
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+        const chartJsDefaults = {
+            color: '#A7FF83',
+            font: {
+                family: "'Roboto Mono', monospace",
+                size: 14
+            }
+        };
+
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const audienceActionsCtx = document.getElementById('audienceActionsChart').getContext('2d');
+        new Chart(audienceActionsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Hinder Events', 'Help Events', 'Premium Overrides'],
+                datasets: [{
+                    label: 'Audience Actions',
+                    data: [65, 30, 5],
+                    backgroundColor: [
+                        '#086972',
+                        '#17B978',
+                        '#A7FF83'
+                    ],
+                    borderColor: '#071A52',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipCallback.plugins,
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: chartJsDefaults.color,
+                            font: chartJsDefaults.font
+                        }
+                    }
+                }
+            }
+        });
+
+        const aiPersonalitiesCtx = document.getElementById('aiPersonalitiesChart').getContext('2d');
+        new Chart(aiPersonalitiesCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Aggression', 'Generosity', 'Chaos', 'Strategy', 'Level Design'],
+                datasets: [
+                    {
+                        label: 'The Architect',
+                        data: [8, 1, 3, 7, 10],
+                        fill: true,
+                        backgroundColor: 'rgba(23, 185, 120, 0.2)',
+                        borderColor: '#17B978',
+                        pointBackgroundColor: '#17B978'
+                    },
+                    {
+                        label: 'The Gremlin',
+                        data: [5, 2, 10, 1, 2],
+                        fill: true,
+                        backgroundColor: 'rgba(167, 255, 131, 0.2)',
+                        borderColor: '#A7FF83',
+                        pointBackgroundColor: '#A7FF83'
+                    },
+                     {
+                        label: 'The Producer',
+                        data: [4, 6, 5, 10, 6],
+                        fill: true,
+                        backgroundColor: 'rgba(8, 105, 114, 0.4)',
+                        borderColor: '#086972',
+                        pointBackgroundColor: '#086972'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                     ...tooltipCallback.plugins,
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                           color: chartJsDefaults.color,
+                           font: chartJsDefaults.font
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(167, 255, 131, 0.2)' },
+                        grid: { color: 'rgba(167, 255, 131, 0.2)' },
+                        pointLabels: {
+                           color: chartJsDefaults.color,
+                           font: chartJsDefaults.font
+                        },
+                        ticks: {
+                            color: chartJsDefaults.color,
+                            backdropColor: '#071A52',
+                            font: chartJsDefaults.font
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
